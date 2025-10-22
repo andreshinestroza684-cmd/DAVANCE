@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Interactiva: Normatividad Logística en Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Gradiente de fondo sutil */
+            background: linear-gradient(180deg, #F9FAFB 0%, #E5E7EB 100%);
+            min-height: 100vh;
+        }
+        .nav-link {
+            transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        .nav-link.active {
+            color: #1D4ED8; /* blue-800 */
+            border-bottom-color: #1D4ED8;
+            background-color: #DBEAFE; /* blue-100 */
+            font-weight: 600;
+        }
+        .nav-container {
+            border-bottom: 2px solid #D1D5DB;
+        }
+
+        /* Animación de desvanecimiento para el cambio de página */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            /* Sombra con color azul para efecto "pop" */
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+        }
+        .card-content {
+            flex-grow: 1;
+        }
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid #F3F4F6;
+            padding-top: 1.5rem;
+        }
+        
+        .icon-box {
+            background-color: #EFF6FF; /* blue-50 */
+            color: #1D4ED8; /* blue-800 */
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            display: inline-flex;
+            margin-right: 0.75rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+             <h1 class="text-3xl font-extrabold tracking-tight">Wiki Logística <span class="text-blue-300">COL</span></h1>
+             <!-- Navegación principal, oculta en móvil para simplificar, se muestra al deslizar -->
+        </div>
+        
+        <div class="nav-container bg-white shadow-inner">
+            <nav class="container mx-auto px-6 flex space-x-2 md:space-x-8 overflow-x-auto whitespace-nowrap">
+                <a href="#planificacion" class="nav-link text-gray-700 text-lg font-medium border-b-2 border-transparent">Planificación</a>
+                <a href="#compras" class="nav-link text-gray-700 text-lg font-medium border-b-2 border-transparent">Compras</a>
+                <a href="#almacenamiento" class="nav-link text-gray-700 text-lg font-medium border-b-2 border-transparent">Almacenamiento</a>
+                <a href="#transporte" class="nav-link text-gray-700 text-lg font-medium border-b-2 border-transparent">Transporte</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Contenedor Principal de Páginas -->
+
+        <!-- Página de Planificación -->
+        <div id="planificacion" class="page">
+            <h2 class="text-4xl font-extrabold text-blue-900 mb-8 border-b-4 border-blue-400 pb-2">Pilar 1: Planificación Estratégica</h2>
+            <p class="text-xl mb-10 text-gray-600">La planificación alinea las operaciones logísticas con marcos legales de seguridad, desarrollo territorial y políticas macroeconómicas de Colombia.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 (Decreto 1072 - SG-SST) -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Seguridad -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Decreto 1072 de 2015 (SG-SST)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Ministerio del Trabajo.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Todos los empleadores y contratantes en Colombia.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Implementación del Sistema de Gestión de la Seguridad y Salud en el Trabajo. **Ejemplo:** Definir protocolos para el manejo seguro de montacargas, inspecciones de estanterías y planes de prevención de riesgos en el *picking*.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.mintrabajo.gov.co/documents/20147/0/DUR+Sector+Trabajo+Actualizado+a+15+de+abril++de+2016.pdf" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 (Ley 1955 - PND) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Desarrollo/Economía -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Ley 1955 de 2019 (PND)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Congreso de la República.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Gobierno, sector privado e infraestructura.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Establece las metas de desarrollo económico y social. **Ejemplo:** Las inversiones en *Zonas Francas* o la priorización de corredores logísticos (vías 5G) afectan la decisión de dónde instalar un nuevo centro de distribución.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/30036488" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 (POT) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Ubicación/Territorio -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Planes de Ordenamiento Territorial (POT)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Concejos Municipales/Distritales.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Propietarios, constructores y empresas dentro de cada municipio.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Regulan el uso del suelo. **Ejemplo:** Si un POT clasifica un área como residencial, está prohibido construir o instalar una bodega de gran volumen o un patio de maniobras de vehículos pesados en esa zona.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.minvivienda.gov.co/viceministerio-de-vivienda/espacio-urbano-y-territorial/plan-ordenamiento-territorial/pot" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Compras -->
+        <div id="compras" class="page">
+            <h2 class="text-4xl font-extrabold text-blue-900 mb-8 border-b-4 border-blue-400 pb-2">Pilar 2: Compras y Abastecimiento</h2>
+            <p class="text-xl mb-10 text-gray-600">Este pilar se enfoca en normativas aduaneras, comerciales y tributarias que aseguran la legalidad de la adquisición y el flujo fiscal de los productos.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 (Ley 1480 - Consumidor) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Comercio -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><line x1="18" x2="6" y1="7" y2="7"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Ley 1480 de 2011 (Estatuto del Consumidor)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Congreso de la República.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Productores, proveedores y comerciantes de bienes y servicios.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Regula las garantías, la información sobre productos y la publicidad. **Ejemplo:** La logística inversa (devoluciones) debe estar diseñada para cumplir con los tiempos y las condiciones de garantía que exige esta ley.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/1681955" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 (Decreto 1165 - Aduanas) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Aduanas -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M12 5v14"/><path d="M12 10H8"/><path d="M16 10h-4"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Decreto 1165 de 2019 (Régimen de Aduanas)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Ministerio de Hacienda y Crédito Público / DIAN.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Importadores, exportadores y operadores de comercio exterior.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Regula los regímenes aduaneros (importación, tránsito, depósito). **Ejemplo:** Define los procedimientos exactos para el levante aduanero de una mercancía importada y las sanciones por declaración inexacta de valor o cantidad.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Decretos/30036618" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 (Resolución 000042 - Facturación) -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Finanzas/Facturación -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7.5"/><path d="M7 10h2"/><path d="M7 14h3"/><path d="M16 19l2 2 4-4"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Resolución 000042 de 2020 (Facturación)</h3>
+                         </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> DIAN (Dirección de Impuestos y Aduanas Nacionales).</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Sujetos obligados a expedir factura de venta o documento equivalente.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Reglamenta el sistema de Facturación Electrónica. **Ejemplo:** La logística debe asegurar que, al momento de la entrega, se pueda generar la factura electrónica con validación de la DIAN para cumplir con los requisitos fiscales de la venta.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.dian.gov.co/normatividad/Normatividad/Resoluci%C3%B3n%20000042%20de%2005-05-2020.pdf" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Almacenamiento -->
+        <div id="almacenamiento" class="page">
+            <h2 class="text-4xl font-extrabold text-blue-900 mb-8 border-b-4 border-blue-400 pb-2">Pilar 3: Almacenamiento e Inventarios</h2>
+            <p class="text-xl mb-10 text-gray-600">Normas que rigen la seguridad industrial, la protección civil y el manejo de mercancías peligrosas o especializadas dentro de los centros de distribución y bodegas.</p>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 (Resolución 2400 - Seguridad Industrial) -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Bodega -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L12 2L6 6L6 18L12 22L18 18V6Z"/><path d="M12 2V22"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Resolución 2400 de 1979 (Seguridad Industrial)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Ministerio del Trabajo y Seguridad Social.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Empleadores y empresas con locales de trabajo.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Estipula requisitos para el manejo y apilamiento de materiales. **Ejemplo:** Define que los pasillos de las bodegas deben tener un ancho mínimo de 1.20 metros y prohíbe el almacenamiento de objetos que impidan el paso o el acceso a equipos de emergencia.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=5352" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 (Ley 1523 - Gestión del Riesgo) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Riesgo -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Ley 1523 de 2012 (Gestión del Riesgo)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Congreso de la República / UNGRD.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Entidades públicas y privadas con infraestructura.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Obliga a establecer la Política de Gestión del Riesgo. **Ejemplo:** Una bodega debe realizar simulacros de evacuación al menos una vez al año y tener un plan detallado para manejar fugas o derrames de materiales peligrosos (si aplica).</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/1682614" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 (NSR-10) - ENLACE ACTUALIZADO -->
+                 <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Construcción/Estructura -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="18" x="2" y="3" rx="2"/><path d="M12 3v18"/><path d="M2 10h20"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">NSR-10 (Norma Sismo Resistente)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Ministerio de Vivienda, Ciudad y Territorio.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quien se Dirige:</strong> Diseñadores, interventores y constructores.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Define las especificaciones técnicas para que las estructuras soporten sismos. **Ejemplo:** El Título K exige que las estanterías de almacenamiento (estructuras no convencionales) estén diseñadas y ancladas para soportar cargas dinámicas y sísmicas sin colapsar.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=39255" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Transporte -->
+        <div id="transporte" class="page">
+            <h2 class="text-4xl font-extrabold text-blue-900 mb-8 border-b-4 border-blue-400 pb-2">Pilar 4: Transporte y Distribución</h2>
+            <p class="text-xl mb-10 text-gray-600">Regulaciones que cubren la movilidad de carga, desde los requisitos técnicos de los vehículos y conductores hasta la documentación necesaria para circular legalmente en el territorio nacional.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 (Ley 769 - Tránsito) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Tránsito -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-3V2H9v8H6l6 6 6-6z"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Ley 769 de 2002 (Código Nacional de Tránsito)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Congreso de la República.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Todos los ciudadanos, vehículos y autoridades de tránsito.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Regula el tránsito y establece requisitos mínimos. **Ejemplo:** Los vehículos de carga deben cumplir con la Revisión Técnico-Mecánica y de Emisiones Contaminantes, además de respetar los límites de velocidad y las restricciones horarias y zonales impuestas por municipios (ej. Pico y Placa para carga).</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.movilidadbogota.gov.co/web/sites/default/files/ley-769-de-2002-codigo-nacional-de-transito_3704_0.pdf" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 (Decreto 1079 - Transporte) -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Documentación -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Decreto 1079 de 2015 (Decreto Único Transporte)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Ministerio de Transporte.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Empresas de transporte de carga y pasajeros, y generadores de carga.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Concentra las reglas del sector. **Ejemplo:** Detalla el uso obligatorio del Manifiesto Electrónico de Carga (MEC) para amparar el transporte, y las condiciones para obtener o renovar la habilitación de una empresa de transporte.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?id=30019932" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 (Ley 1503 - Seguridad Vial) - ENLACE ACTUALIZADO -->
+                <div class="card">
+                    <div class="p-8 card-content">
+                        <div class="flex items-center mb-4">
+                            <span class="icon-box"><!-- SVG para Seguridad Vial -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                            </span>
+                            <h3 class="font-extrabold text-xl text-blue-800">Ley 1503 de 2011 (Seguridad Vial)</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-700 text-base">
+                            <li><strong class="font-semibold text-gray-900">Ente Emisor:</strong> Congreso de la República / Agencia Nacional de Seguridad Vial.</li>
+                            <li><strong class="font-semibold text-gray-900">A Quién se Dirige:</strong> Empresas con más de 10 vehículos en propiedad o contratados.</li>
+                            <li><strong class="font-semibold text-gray-900">Detalles Clave:</strong> Crea el Plan Estratégico de Seguridad Vial (PESV). **Ejemplo:** La empresa de transporte debe establecer y auditar programas de mantenimiento preventivo, políticas de no consumo de alcohol y drogas por parte de conductores, y capacitaciones periódicas.</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 card-footer">
+                        <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/1682377" target="_blank" class="font-bold text-blue-600 hover:text-blue-800 transition duration-150">Consultar Documento Oficial &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="text-xl font-bold mb-2">Wiki Logística COL</p>
+            <p>&copy; 2025 Todos los derechos reservados.</p>
+            <p class="text-sm text-gray-400 mt-4">Esta herramienta provee información resumida. Siempre consulte los documentos oficiales en las páginas gubernamentales para la aplicación legal. 
+ <p class="text-sm text-gray-400 mt-4">Y esta echa por : David Pulgarin Hernandez ,               
+Cesar Andres Vasquez J. ,
+ANDRES FELIPE HINESTROZA ROMERO </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+
+            function showPage(hash) {
+                // Determina la página a mostrar.
+                const pageId = hash ? hash.substring(1) : 'planificacion';
+                let pageFound = false;
+
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                        pageFound = true;
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+
+                // Si no se encuentra la página, asegura que se muestre la primera
+                if (!pageFound && pages.length > 0) {
+                    pages[0].classList.add('active');
+                }
+
+                // Actualiza el estado activo de la navegación
+                navLinks.forEach(link => {
+                    const linkPageId = link.getAttribute('href').substring(1);
+                    if ((pageFound && linkPageId === pageId) || (!pageFound && linkPageId === 'planificacion')) {
+                         link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    // Usar setTimeout para permitir que la animación se complete antes de cambiar el hash
+                    setTimeout(() => {
+                        window.location.hash = targetId;
+                    }, 50); // Pequeño retraso para la animación
+                });
+            });
+
+            window.addEventListener('hashchange', function() {
+                // Forzar el cambio de animación en el cambio de hash
+                pages.forEach(page => page.classList.remove('active'));
+                showPage(window.location.hash);
+            });
+            
+            // Carga inicial
+            showPage(window.location.hash);
+        });
+    </script>
+</body>
+</html>
